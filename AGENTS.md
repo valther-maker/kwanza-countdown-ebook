@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+The `/` route is the single static product-sales page; keep its countdown in the browser and persist the deadline locally because the checkout is external and no backend is connected.

@@ -1,0 +1,21 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  getRemainingSeconds,
+  offerDurationSeconds,
+  originalPriceKz,
+  promoPriceKz,
+} from "@/lib/pele-radiante";
+
+describe("Pele Radiante offer", () => {
+  it("uses the requested original price of 16,000 Kz and promotional price of 6,997 Kz", () => {
+    expect(originalPriceKz).toBe(16000);
+    expect(promoPriceKz).toBe(6997);
+  });
+
+  it("starts with a 30-minute countdown and never shows time below zero", () => {
+    expect(offerDurationSeconds).toBe(1800);
+    expect(getRemainingSeconds(0, 30 * 60 * 1000)).toBe(1800);
+    expect(getRemainingSeconds(30 * 60 * 1000 + 1000, 30 * 60 * 1000)).toBe(0);
+  });
+});
