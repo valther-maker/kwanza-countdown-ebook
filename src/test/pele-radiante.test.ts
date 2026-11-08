@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import {
   getRemainingSeconds,
+  inspirationPhotos,
   offerDurationSeconds,
   originalPriceKz,
+  proofPhotos,
   promoPriceKz,
 } from "@/lib/pele-radiante";
 
@@ -17,5 +19,10 @@ describe("Pele Radiante offer", () => {
     expect(offerDurationSeconds).toBe(1800);
     expect(getRemainingSeconds(0, 30 * 60 * 1000)).toBe(1800);
     expect(getRemainingSeconds(30 * 60 * 1000 + 1000, 30 * 60 * 1000)).toBe(0);
+  });
+
+  it("includes all six provided photos in the proof gallery", () => {
+    expect(proofPhotos).toHaveLength(6);
+    expect(inspirationPhotos).toHaveLength(4);
   });
 });

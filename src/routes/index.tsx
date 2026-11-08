@@ -10,6 +10,8 @@ import {
   offerDurationSeconds,
   offerDurationMs,
   originalPriceKz,
+  inspirationPhotos,
+  proofPhotos,
   promoPriceKz,
 } from "@/lib/pele-radiante";
 
@@ -114,6 +116,19 @@ function Index() {
           />
           <figcaption><span className="portrait-caption__dot" /> Cuidado natural, todos os dias</figcaption>
         </figure>
+      </section>
+
+      <section className="sales-proof" aria-labelledby="proof-title">
+        <p className="sales-eyebrow">PROVAS E INSPIRAÇÃO</p>
+        <h2 id="proof-title">A sua pele está linda? Deixe-a ainda mais radiante.</h2>
+        <p className="sales-proof__description">
+          Inspire-se e cuide da sua pele com carinho, um dia de cada vez.
+        </p>
+        <div className="sales-proof__gallery">
+          {[...proofPhotos, ...inspirationPhotos].map((photo) => (
+            <img key={photo.src} src={photo.src} alt={photo.alt} loading="lazy" />
+          ))}
+        </div>
       </section>
 
       <section className="sales-detail" aria-labelledby="detail-title">
