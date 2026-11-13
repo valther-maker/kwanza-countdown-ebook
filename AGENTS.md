@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 The `/` route is the single static product-sales page; keep its countdown in the browser and persist the deadline locally because the checkout is external and no backend is connected.
+
+Use one shared consent module and one non-modal preference panel to gate third-party advertising tags, so regional choices and later withdrawals apply consistently across routes.

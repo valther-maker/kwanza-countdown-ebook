@@ -1,8 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowRight, Leaf, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { openCookieSettings } from "@/components/ConsentManager";
 import portrait from "@/assets/pele-radiante-portrait.jpg";
 import {
   checkoutUrl,
@@ -152,6 +153,14 @@ function Index() {
       <footer className="sales-footer">
         <span className="brand-mark__wordmark">PELE <span>RADIANTE</span></span>
         <span>Um convite à beleza natural.</span>
+        <nav className="sales-footer__links" aria-label="Informações e privacidade">
+          <Button asChild variant="link" size="sm">
+            <Link to="/privacidade">Política de privacidade</Link>
+          </Button>
+          <Button type="button" variant="link" size="sm" onClick={openCookieSettings}>
+            Definições de cookies
+          </Button>
+        </nav>
       </footer>
     </main>
   );
