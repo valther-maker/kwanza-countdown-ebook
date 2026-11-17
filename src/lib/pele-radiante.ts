@@ -11,7 +11,7 @@ import portraitPhoto04 from "@/assets/pele-galeria-retrato-04.jpg.asset.json";
 
 export const checkoutUrl = "https://checkout.escalepay.com/2469607";
 export const originalPriceKz = 16000;
-export const promoPriceKz = 6997;
+export const promoPriceKz = 7150;
 export const offerDurationSeconds = 30 * 60;
 export const offerDurationMs = offerDurationSeconds * 1000;
 export const proofPhotos = [

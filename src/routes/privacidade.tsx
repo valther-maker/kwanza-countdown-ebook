@@ -62,6 +62,8 @@ function PrivacyPolicy() {
           </p>
           <p>
             A Meta é a destinatária desta medição e trata os dados segundo a sua própria política de privacidade.
+            O Pixel pode guardar cookies publicitários e a Meta pode usar a visita para medir anúncios e, conforme
+            as definições da conta, criar públicos para anúncios.
             <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noreferrer">
               Consultar a política de privacidade da Meta
             </a>.
@@ -77,8 +79,9 @@ function PrivacyPolicy() {
             Definições de cookies.
           </p>
           <p>
-            As respostas guardadas podem ser pedidas novamente após 365 dias quando aceites ou 183 dias quando
-            recusadas. Não usamos esta página para recolher dados de compra ou identificar quem visita.
+            A página guarda a escolha, a data, o tipo de consentimento e a versão do aviso neste navegador; não
+            guarda nomes ou dados de compra nesse registo. As respostas podem ser pedidas novamente após 365 dias
+            quando aceites ou 183 dias quando recusadas.
           </p>
           <Button type="button" variant="outline" onClick={openCookieSettings}>
             Definições de cookies

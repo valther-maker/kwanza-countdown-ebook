@@ -52,6 +52,12 @@ export function ConsentManager() {
       setAnalytics(readChoice("analytics") === "granted");
       setAdvertising(readChoice("advertising") === "granted");
       setPanel("settings");
+      void Promise.all([canTrack("analytics"), canTrack("advertising")]).then(
+        ([analyticsAllowed, advertisingAllowed]) => {
+          setAnalytics(analyticsAllowed);
+          setAdvertising(advertisingAllowed);
+        },
+      );
     };
     window.addEventListener(OPEN_SETTINGS_EVENT, onOpenSettings);
     return () => {
@@ -144,7 +150,7 @@ export function ConsentManager() {
               </div>
               <span className="consent-panel__always">Sempre ativos</span>
             </div>
-            <label className="consent-panel__purpose consent-panel__toggle">
+            <div className="consent-panel__purpose consent-panel__toggle">
               <span>
                 <strong>Análise, fornecida pela Lovable</strong>
                 <span>Ajuda a medir visitas, cliques e outras ações.</span>
@@ -155,8 +161,8 @@ export function ConsentManager() {
                 disabled={gpc}
                 aria-label="Permitir análise"
               />
-            </label>
-            <label className="consent-panel__purpose consent-panel__toggle">
+            </div>
+            <div className="consent-panel__purpose consent-panel__toggle">
               <span>
                 <strong>Publicidade, fornecida pela Meta</strong>
                 <span>Permite medir visitas a esta página para avaliar anúncios.</span>
@@ -167,7 +173,7 @@ export function ConsentManager() {
                 disabled={gpc}
                 aria-label="Permitir medição publicitária"
               />
-            </label>
+            </div>
           </div>
           <div className="consent-panel__actions">
             <Button type="button" variant="outline" onClick={() => save(analytics, advertising)}>

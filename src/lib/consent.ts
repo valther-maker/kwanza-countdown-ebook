@@ -6,6 +6,9 @@ const PURPOSES = {
   advertising: ["ad_storage", "ad_user_data", "ad_personalization"],
 } satisfies Record<Purpose, string[]>;
 const LEGACY_KEY = "cookie_consent";
+const CONSENT_HISTORY_KEY = "pele_consent_history";
+const NOTICE_VERSION = "pele-privacy-2026-11";
+const MAX_CONSENT_HISTORY = 200;
 const MAX_AGE_DAYS: Record<Choice, number> = { denied: 183, granted: 365 };
 const DAY_MS = 86_400_000;
 const CHANGE_EVENT = "consent-change";
@@ -112,6 +115,7 @@ function restoreChoices(purposes: Purpose[]) {
 
 /** Persists only the purposes passed, so one answer never stands in for another. */
 export function saveChoices(choices: Partial<Record<Purpose, Choice>>) {
+  const recordedAt = Date.now();
   for (const [purpose, choice] of Object.entries(choices) as [Purpose, Choice][]) {
     if (!isPurpose(purpose)) continue;
     try {
@@ -123,6 +127,26 @@ export function saveChoices(choices: Partial<Record<Purpose, Choice>>) {
       unsaved[purpose] = choice;
     }
     applySignals(purpose, readChoice(purpose) ?? choice);
+    void isConsentRequiredRegion().then((required) => {
+      try {
+        const history = JSON.parse(localStorage.getItem(CONSENT_HISTORY_KEY) ?? "[]");
+        if (!Array.isArray(history)) return;
+        history.push({
+          purpose,
+          choice: readChoice(purpose) ?? choice,
+          at: recordedAt,
+          noticeVersion: NOTICE_VERSION,
+          region: globalPrivacyControl()
+            ? "global-privacy-control"
+            : required
+              ? "consent-required-or-unknown"
+              : "outside-consent-region",
+        });
+        localStorage.setItem(CONSENT_HISTORY_KEY, JSON.stringify(history.slice(-MAX_CONSENT_HISTORY)));
+      } catch {
+        // The current choice remains usable even if optional evidence storage is unavailable.
+      }
+    });
   }
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }

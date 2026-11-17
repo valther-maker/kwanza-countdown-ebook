@@ -43,7 +43,7 @@ function loadMetaScript() {
   const script = document.createElement("script");
   script.async = true;
   script.src = "https://connect.facebook.net/en_US/fbevents.js";
-  script.dataset.peleMetaPixel = "true";
+  script.dataset["peleMetaPixel"] = "true";
   const firstScript = document.getElementsByTagName("script")[0];
   if (firstScript?.parentNode) firstScript.parentNode.insertBefore(script, firstScript);
   else document.head.append(script);

@@ -10,9 +10,9 @@ import {
 } from "@/lib/pele-radiante";
 
 describe("Pele Radiante offer", () => {
-  it("uses the requested original price of 16,000 Kz and promotional price of 6,997 Kz", () => {
+  it("uses the requested original price of 16,000 Kz and promotional price of 7,150 Kz", () => {
     expect(originalPriceKz).toBe(16000);
-    expect(promoPriceKz).toBe(6997);
+    expect(promoPriceKz).toBe(7150);
   });
 
   it("starts with a 30-minute countdown and never shows time below zero", () => {
