@@ -1,4 +1,4 @@
 - [x] Add a natural-beauty photo section with the requested phrase and all six provided images, plus four newly attached portraits.
 - [x] Verify the page and responsive gallery; all ten photos load on desktop and mobile, tests pass.
 - [x] Commit the changes.
-- [x] Change only the promotional price to 7,150 Kz.
+- [x] Change only the promotional price to 7,157 Kz.
