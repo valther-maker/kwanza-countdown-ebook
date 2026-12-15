@@ -2,3 +2,4 @@
 - [x] Verify the page and responsive gallery; all ten photos load on desktop and mobile, tests pass.
 - [x] Commit the changes.
 - [x] Change only the promotional price to 7,157 Kz.
+- [ ] Add Meta InitiateCheckout and send Purchase only from a securely verified EscalePay payment confirmation; confirm CAPI deduplication and payloads.

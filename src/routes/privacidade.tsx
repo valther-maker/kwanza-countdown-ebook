@@ -57,8 +57,9 @@ function PrivacyPolicy() {
           <h2>Medição publicitária</h2>
           <p>
             Com a medição publicitária permitida, o Pixel da Meta pode receber o endereço desta página e dados
-            técnicos do navegador e aparelho para registar uma visita a esta página e ajudar a avaliar anúncios.
-            Esta instalação envia o evento de visita à página; não envia compras nem dados de formulário.
+            técnicos do navegador e aparelho para registar visitas e quando alguém inicia o checkout EscalePay,
+            ajudando a avaliar anúncios. O evento de compra ainda não é enviado: só será ativado depois de uma
+            confirmação segura do pagamento pela EscalePay. Não são enviados dados de formulário.
           </p>
           <p>
             A Meta é a destinatária desta medição e trata os dados segundo a sua própria política de privacidade.

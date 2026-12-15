@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowRight, Leaf, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { openCookieSettings } from "@/components/ConsentManager";
+import { trackMetaInitiateCheckout } from "@/lib/meta-pixel";
 import portrait from "@/assets/pele-radiante-portrait.jpg";
 import {
   checkoutUrl,
@@ -39,6 +40,27 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [remainingSeconds, setRemainingSeconds] = useState(offerDurationSeconds);
+  const checkoutStarting = useRef(false);
+
+  const handleCheckoutClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    if (checkoutStarting.current) return;
+    checkoutStarting.current = true;
+
+    void trackMetaInitiateCheckout().finally(() => {
+      window.location.assign(checkoutUrl);
+    });
+  };
 
   useEffect(() => {
     const fallbackDeadline = Date.now() + offerDurationMs;
@@ -100,7 +122,7 @@ function Index() {
           </div>
 
           <Button asChild size="lg" className="sales-cta">
-            <a href={checkoutUrl}>
+            <a href={checkoutUrl} onClick={handleCheckoutClick}>
               Quero o meu e-book <ArrowRight aria-hidden="true" />
             </a>
           </Button>
@@ -144,7 +166,7 @@ function Index() {
           <span><ArrowRight aria-hidden="true" /> E-book digital</span>
         </div>
         <Button asChild size="lg" className="sales-cta sales-cta--detail">
-          <a href={checkoutUrl}>
+          <a href={checkoutUrl} onClick={handleCheckoutClick}>
             Aproveitar por {promoPriceKz.toLocaleString("pt-AO")} Kz <ArrowRight aria-hidden="true" />
           </a>
         </Button>

@@ -123,7 +123,7 @@ export function ConsentManager() {
             Contamos visitas sem cookies. Se aceitar a análise, também medimos cliques e outras ações.
           </p>
           <p className="consent-panel__copy">
-            A medição publicitária usa cookies para contar visitas a esta página e ajudar a avaliar anúncios.
+            A medição publicitária usa cookies para contar visitas e inícios de checkout e ajudar a avaliar anúncios.
           </p>
           <div className="consent-panel__actions">
             <Button type="button" variant="outline" onClick={() => save(true, true)} disabled={gpc}>
@@ -165,7 +165,7 @@ export function ConsentManager() {
             <div className="consent-panel__purpose consent-panel__toggle">
               <span>
                 <strong>Publicidade, fornecida pela Meta</strong>
-                <span>Permite medir visitas a esta página para avaliar anúncios.</span>
+                <span>Permite medir visitas e inícios de checkout para avaliar anúncios.</span>
               </span>
               <Switch
                 checked={advertisingAllowed}

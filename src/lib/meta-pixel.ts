@@ -1,4 +1,5 @@
 import { canTrack } from "@/lib/consent";
+import { checkoutCurrency, promoPriceKz } from "@/lib/pele-radiante";
 
 const META_PIXEL_ID = "1913922019799570";
 
@@ -76,4 +77,19 @@ export async function syncMetaPixel(pagePath: string) {
     pixel("track", "PageView");
     lastPagePath = pagePath;
   }
+}
+
+/** Measures the visitor opening EscalePay, never a completed purchase. */
+export async function trackMetaInitiateCheckout(): Promise<boolean> {
+  if (!(await canTrack("advertising"))) return false;
+
+  await syncMetaPixel(window.location.pathname);
+  const pixel = window.fbq;
+  if (!pixel || !initialized || revoked) return false;
+
+  pixel("track", "InitiateCheckout", {
+    value: promoPriceKz,
+    currency: checkoutCurrency,
+  });
+  return true;
 }
