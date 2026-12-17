@@ -874,3 +874,36 @@ div[style*="Edit with Lovable"],
 .sales-page .sales-cta:focus-visible {
   outline-color: #e83e8c !important;
 }
+/* BOTÕES DE COMPRA PRETOS */
+.sales-page .sales-cta,
+.sales-page .sales-cta:visited {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+}
+
+.sales-page .sales-cta:hover {
+  background-color: #222222 !important;
+  color: #ffffff !important;
+  border-color: #222222 !important;
+}
+
+.sales-page .sales-cta:focus-visible {
+  outline-color: #000000 !important;
+}/* BOTÕES DE COMPRA PRETOS */
+.sales-page .sales-cta,
+.sales-page .sales-cta:visited {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+}
+
+.sales-page .sales-cta:hover {
+  background-color: #222222 !important;
+  color: #ffffff !important;
+  border-color: #222222 !important;
+}
+
+.sales-page .sales-cta:focus-visible {
+  outline-color: #000000 !important;
+}
