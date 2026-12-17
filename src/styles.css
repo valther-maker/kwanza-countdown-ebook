@@ -774,7 +774,23 @@
   .sales-detail {
     padding: 48px 20px 52px;
   }
+/* BOTÕES DE COMPRA ROSA */
+.sales-page .sales-cta,
+.sales-page .sales-cta:visited {
+  background-color: #e83e8c !important;
+  color: #ffffff !important;
+  border-color: #e83e8c !important;
+}
 
+.sales-page .sales-cta:hover {
+  background-color: #d92f7d !important;
+  color: #ffffff !important;
+  border-color: #d92f7d !important;
+}
+
+.sales-page .sales-cta:focus-visible {
+  outline-color: #e83e8c !important;
+}
   .sales-proof {
     padding: 48px 20px 52px;
   }
