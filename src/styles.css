@@ -774,7 +774,8 @@
   .sales-detail {
     padding: 48px 20px 52px;
   }
-/* BOTÕES DE COMPRA ROSA */
+
+/* Botões de pagamento: rosa em todos os tamanhos de ecrã */
 .sales-page .sales-cta,
 .sales-page .sales-cta:visited {
   background-color: #e83e8c !important;
@@ -782,144 +783,14 @@
   border-color: #e83e8c !important;
 }
 
-.sales-page .sales-cta:hover {
+.sales-page .sales-cta:hover,
+.sales-page .sales-cta:focus-visible {
   background-color: #d92f7d !important;
   color: #ffffff !important;
   border-color: #d92f7d !important;
 }
 
 .sales-page .sales-cta:focus-visible {
-  outline-color: #e83e8c !important;
-}
-  .sales-proof {
-    padding: 48px 20px 52px;
-  }
-
-  .sales-proof h2 {
-    font-size: 34px;
-  }
-
-  .sales-proof__gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .sales-detail h2 {
-    font-size: 34px;
-  }
-
-  .sales-detail__points {
-    flex-direction: column;
-    align-items: center;
-    gap: 13px;
-  }
-
-  .sales-footer {
-    flex-wrap: wrap;
-    min-height: 68px;
-    padding: 14px 20px;
-  }
-
-  .sales-footer__links {
-    width: 100%;
-    justify-content: flex-start;
-    margin-left: -8px;
-  }
-
-  .consent-panel {
-    right: 8px;
-    bottom: 8px;
-    width: calc(100vw - 16px);
-    padding: 16px;
-  }
-
-  .consent-panel__actions {
-    gap: 8px;
-  }
-
-  .consent-panel__actions > button {
-    padding-inline: 10px;
-    font-size: 13px;
-  }
-
-  .privacy-content {
-    padding: 40px 20px 60px;
-  }
-
-  .privacy-content h1 {
-    font-size: 36px;
-  }
-}
-
-@media (max-width: 360px) {
-  .offer-strip {
-    gap: 7px;
-    padding-inline: 10px;
-    font-size: 10px;
-  }
-
-  .sales-hero h1 {
-    font-size: 39px;
-  }
-}
-
-a[href*="lovable.dev"],
-iframe[src*="lovable.dev"],
-div[style*="Edit with Lovable"],
-.lovable-badge {
-  display: none !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  position: absolute !important;
-  z-index: -9999 !important;
-}
-/* BOTÕES DE COMPRA ROSA */
-.sales-page .sales-cta,
-.sales-page .sales-cta:visited {
-  background-color: #e83e8c !important;
-  color: #ffffff !important;
-  border-color: #e83e8c !important;
-}
-
-.sales-page .sales-cta:hover {
-  background-color: #d92f7d !important;
-  color: #ffffff !important;
-}
-
-.sales-page .sales-cta:focus-visible {
-  outline-color: #e83e8c !important;
-}
-/* BOTÕES DE COMPRA PRETOS */
-.sales-page .sales-cta,
-.sales-page .sales-cta:visited {
-  background-color: #000000 !important;
-  color: #ffffff !important;
-  border-color: #000000 !important;
-}
-
-.sales-page .sales-cta:hover {
-  background-color: #222222 !important;
-  color: #ffffff !important;
-  border-color: #222222 !important;
-}
-
-.sales-page .sales-cta:focus-visible {
-  outline-color: #000000 !important;
-}/* BOTÕES DE COMPRA PRETOS */
-.sales-page .sales-cta,
-.sales-page .sales-cta:visited {
-  background-color: #000000 !important;
-  color: #ffffff !important;
-  border-color: #000000 !important;
-}
-
-.sales-page .sales-cta:hover {
-  background-color: #222222 !important;
-  color: #ffffff !important;
-  border-color: #222222 !important;
-}
-
-.sales-page .sales-cta:focus-visible {
-  outline-color: #000000 !important;
+  outline: 3px solid #e83e8c !important;
+  outline-offset: 3px;
 }
