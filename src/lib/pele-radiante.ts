@@ -13,7 +13,7 @@ export const checkoutUrl = "https://checkout.escalepay.com/2469607";
 export const originalPriceKz = 16000;
 export const promoPriceKz = 7157;
 export const checkoutCurrency = "AOA";
-export const offerDurationSeconds = 30 * 60;
+export const offerDurationSeconds = 15 * 60;
 export const offerDurationMs = offerDurationSeconds * 1000;
 export const proofPhotos = [
   { src: proofPhoto01.url, alt: "Comparação de pele antes e depois, em close-up" },
