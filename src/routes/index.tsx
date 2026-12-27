@@ -67,11 +67,11 @@ function Index() {
     let deadline = fallbackDeadline;
 
     try {
-      const savedDeadline = Number(window.localStorage.getItem("pele-radiante-offer-deadline"));
+      const savedDeadline = Number(window.localStorage.getItem("pele-radiante-offer-deadline-v2"));
       if (Number.isFinite(savedDeadline) && savedDeadline > 0) {
         deadline = savedDeadline;
       } else {
-        window.localStorage.setItem("pele-radiante-offer-deadline", String(fallbackDeadline));
+        window.localStorage.setItem("pele-radiante-offer-deadline-v2", String(fallbackDeadline));
       }
     } catch {
       deadline = fallbackDeadline;
