@@ -68,9 +68,10 @@ function Index() {
 
     try {
       const savedDeadline = Number(window.localStorage.getItem("pele-radiante-offer-deadline-v2"));
-      if (Number.isFinite(savedDeadline) && savedDeadline > 0) {
+      if (Number.isFinite(savedDeadline) && savedDeadline > Date.now()) {
         deadline = savedDeadline;
       } else {
+        deadline = fallbackDeadline;
         window.localStorage.setItem("pele-radiante-offer-deadline-v2", String(fallbackDeadline));
       }
     } catch {
